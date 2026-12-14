@@ -31,6 +31,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .wrap { width: min(100% - 64px, 1240px); margin-inline: auto; }
 .skip-link { position: absolute; left: 12px; top: -90px; padding: 8px 12px; background: var(--paper); z-index: 3; }
 .skip-link:focus { top: 8px; }
+.model-disclaimer { padding: 9px 0; border-bottom: 1px solid #d3b49f; background: #fff2e9; color: #653b2d; font-size: 0.82rem; text-align: center; }
 .masthead { background: var(--dark); color: #fcfbf1; }
 .masthead-inner { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 0.82rem; }
 .masthead-inner > span { font-weight: 650; }
@@ -93,6 +94,12 @@ progress { width: 100%; margin-top: 8px; accent-color: var(--green); }
 .chart-select { color: var(--muted); flex: 0 0 auto; max-width: min(48%, 250px); font-size: 0.76rem; }
 .chart-select select { margin-top: 3px; }
 .chart-note { margin-top: 11px; }
+.weather-card { margin-top: 12px; }
+.weather-status { padding: 13px 2px; color: var(--muted); font-size: 0.79rem; }
+.weather-status.error { color: #8b3220; }
+.weather-plot + .weather-plot { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.weather-plot h4 { margin: 0; color: var(--ink); font-size: 0.84rem; line-height: 1.25; }
+.weather-plot > p { margin: 2px 0 3px; color: var(--muted); font-size: 0.75rem; }
 .plot { min-width: 0; }
 .plot-empty { padding: 16px 2px; }
 .plot svg, .map svg { display: block; width: 100%; overflow: visible; }

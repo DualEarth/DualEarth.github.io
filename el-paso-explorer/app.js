@@ -24,7 +24,7 @@ const modes = {
   annual: {parameters: null, result: null, busy: false},
   ideal: {parameters: null, result: null, busy: false},
 };
-const state = {active: "annual", map: null, selectedNode: null};
+const state = {active: "annual", map: null, selectedNode: null, weather: null};
 const hiddenSeriesByChart = new Map();
 
 function element(name, className, text) {
@@ -315,6 +315,74 @@ function shortMonth(label) {
   return month ? new Intl.DateTimeFormat("en-US", {month: "short", timeZone: "UTC"}).format(new Date(Date.UTC(2023, month - 1, 1))) : label;
 }
 
+function civilDateLabel(label) {
+  const match = label.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return label;
+  const [, year, month, day] = match;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+  }).format(new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))));
+}
+
+function weatherMonthTicks(days) {
+  const ticks = [];
+  let previousMonth = null;
+  days.forEach((day, index) => {
+    const month = day.date.slice(0, 7);
+    if (month === previousMonth) return;
+    ticks.push({index, label: shortMonth(day.date)});
+    previousMonth = month;
+  });
+  return ticks;
+}
+
+function renderWeather(data) {
+  const days = Array.isArray(data?.days) ? data.days.filter((day) => (
+    typeof day.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.date)
+    && Number.isFinite(day.minimum_temperature_c)
+    && Number.isFinite(day.maximum_temperature_c)
+    && Number.isFinite(day.mean_relative_humidity_pct)
+    && day.minimum_temperature_c <= day.maximum_temperature_c
+    && day.mean_relative_humidity_pct >= 0
+    && day.mean_relative_humidity_pct <= 100
+  )) : [];
+  if (!days.length) throw new Error("No complete daily weather records are available.");
+  state.weather = {...data, days};
+  $("annual-weather-status").hidden = true;
+  $("annual-weather-content").hidden = false;
+  const year = data.weather_year || days[0].date.slice(0, 4);
+  const zone = data.time_zone || "the model's local time zone";
+  const source = data.source ? `Source: ${data.source}. ` : "Source: the hourly weather forcing bundled with this El Paso model. ";
+  $("annual-weather-note").textContent = `${source}${days.length} complete local civil days from ${year} are shown in ${zone}. Daily extrema and means use complete 24-hour days; partial days are omitted.`;
+  if (state.active === "annual") requestAnimationFrame(renderWeatherCharts);
+}
+
+function renderWeatherError(error) {
+  const status = $("annual-weather-status");
+  status.textContent = `The weather record is unavailable: ${error.message}`;
+  status.classList.add("error");
+}
+
+function renderWeatherCharts() {
+  const days = state.weather?.days;
+  if (!days?.length || $("annual-weather-content").hidden) return;
+  const labels = days.map((day) => civilDateLabel(day.date));
+  const xTicks = weatherMonthTicks(days);
+  plot($("annual-temperature-chart"), {
+    label: "Daily minimum and maximum air temperature in the annual weather forcing",
+    labels, xTicks, units: "°F", digits: 1,
+    series: [
+      {label: "Daily high", color: rust, values: days.map((day) => fahrenheit(day.maximum_temperature_c))},
+      {label: "Daily low", color: blue, values: days.map((day) => fahrenheit(day.minimum_temperature_c))},
+    ],
+  });
+  plot($("annual-humidity-chart"), {
+    label: "Daily mean relative humidity in the annual weather forcing",
+    labels, xTicks, units: "%", digits: 1,
+    series: [{label: "Mean relative humidity", color: green, values: days.map((day) => day.mean_relative_humidity_pct)}],
+  });
+}
+
 function annualChart() {
   const result = modes.annual.result;
   if (!result) return;
@@ -405,11 +473,14 @@ function renderGroundwaterChart() {
 }
 
 function redrawVisibleCharts() {
-  if (state.active === "annual") annualChart();
+  if (state.active === "annual") {
+    annualChart();
+    renderWeatherCharts();
+  }
   else idealCharts();
 }
 
-function plot(target, {label, labels, units, series, zero = false, digits = 2}) {
+function plot(target, {label, labels, units, series, zero = false, digits = 2, xTicks = null}) {
   const activeSeries = series.filter((item) => item.values.some(Number.isFinite));
   const values = activeSeries.flatMap((item) => item.values.filter(Number.isFinite));
   if (!labels.length || !values.length) {
@@ -455,9 +526,18 @@ function plot(target, {label, labels, units, series, zero = false, digits = 2}) 
     chart.append(svgElement("text", {x: left - 7, y: row + 4, "text-anchor": "end"}, number(value, places)));
   }
   const displayedTicks = Math.min(labels.length - 1, Math.max(1, Math.floor((right - left) / 52)));
-  for (let tick = 0; tick <= displayedTicks; tick++) {
-    const index = Math.round(tick * (labels.length - 1) / Math.max(1, displayedTicks));
-    chart.append(svgElement("text", {x: x(index), y: height - 5, "text-anchor": "middle"}, labels[index]));
+  let axisTicks;
+  if (Array.isArray(xTicks) && xTicks.length) {
+    const stride = Math.max(1, Math.ceil(xTicks.length / (displayedTicks + 1)));
+    axisTicks = xTicks.filter((_, index) => index % stride === 0);
+  } else {
+    axisTicks = Array.from({length: displayedTicks + 1}, (_, tick) => {
+      const index = Math.round(tick * (labels.length - 1) / Math.max(1, displayedTicks));
+      return {index, label: labels[index]};
+    });
+  }
+  for (const tick of axisTicks) {
+    chart.append(svgElement("text", {x: x(tick.index), y: height - 5, "text-anchor": "middle"}, tick.label));
   }
 
   const paths = new Map();
@@ -664,6 +744,7 @@ function renderSources(sources) {
 async function initialize() {
   const optionalMap = request("/api/map").catch(() => null);
   const optionalPreview = request("/api/preview").catch(() => null);
+  request("/api/weather").then(renderWeather).catch(renderWeatherError);
   renderSources(sourceFallbacks);
   try {
     const config = await request("/api/config");

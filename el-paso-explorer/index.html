@@ -11,6 +11,7 @@
 </head>
 <body>
   <a class="skip-link" href="#explorer">Skip to the explorer</a>
+  <div class="model-disclaimer" role="note"><div class="wrap"><strong>This model is based on simplifying assumptions and should not be used for policy decisions.</strong></div></div>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <span>El Paso County <span class="muted-mark" aria-hidden="true">/</span> Texas</span>
@@ -81,6 +82,25 @@
             </section>
             <div id="annual-warnings" class="warnings" hidden></div>
           </div>
+          <section class="card chart-card weather-card" aria-labelledby="annual-weather-title">
+            <div class="card-heading">
+              <div><h3 id="annual-weather-title">2023 weather forcing</h3><p>Daily conditions used by the annual model</p></div>
+            </div>
+            <p id="annual-weather-status" class="weather-status" role="status">Loading the annual weather record…</p>
+            <div id="annual-weather-content" hidden>
+              <div class="weather-plot">
+                <h4>Daily air-temperature range</h4>
+                <p>Daily high and low, °F</p>
+                <div id="annual-temperature-chart" class="plot"></div>
+              </div>
+              <div class="weather-plot">
+                <h4>Daily mean humidity</h4>
+                <p>Mean relative humidity, %</p>
+                <div id="annual-humidity-chart" class="plot"></div>
+              </div>
+              <p id="annual-weather-note" class="chart-note"></p>
+            </div>
+          </section>
         </div>
       </div>
     </section>

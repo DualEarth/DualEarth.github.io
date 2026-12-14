@@ -9,6 +9,7 @@
     ["/api/config", "config.json"],
     ["/api/map", "map.json"],
     ["/api/preview", "preview.json"],
+    ["/api/weather", "weather.json"],
   ]);
   const staticRequests = new Map();
   const annualJobs = new Map();
