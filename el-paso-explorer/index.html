@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Paso data center water explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="pages.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#explorer">Skip to the explorer</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span>El Paso County <span class="muted-mark" aria-hidden="true">/</span> Texas</span>
+      <a href="#reading-results">Methods &amp; interpretation</a>
+    </div>
+  </header>
+
+  <main id="explorer" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">El Paso data center<br><em>water explorer</em></h1>
+      <p>Explore how computing load, cooling choices, and water supply affect water demand and regional groundwater in El Paso.</p>
+    </section>
+
+    <div class="tab-bar" role="tablist" aria-label="Simulation type">
+      <button id="annual-tab" class="tab" type="button" role="tab" aria-controls="annual" aria-selected="true">Annual watershed</button>
+      <button id="ideal-tab" class="tab" type="button" role="tab" aria-controls="ideal" aria-selected="false" tabindex="-1">Idealized day</button>
+    </div>
+
+    <section id="annual" class="tab-panel" role="tabpanel" aria-labelledby="annual-tab">
+      <div class="purpose">
+        <p><strong>One modeled year.</strong> Compare a facility scenario with the same watershed without the facility.</p>
+        <p>Weather from 2023 &middot; Screening estimates</p>
+      </div>
+      <div class="workspace">
+        <aside class="inputs" aria-labelledby="annual-input-title">
+          <div class="input-title">
+            <h2 id="annual-input-title">Scenario inputs</h2>
+            <button class="text-button" type="button" data-reset="annual" disabled>Reset</button>
+          </div>
+          <form id="annual-form" data-mode="annual">
+            <div id="annual-controls" class="fields"></div>
+            <button class="run-button" type="submit" disabled>Run annual scenario <span aria-hidden="true">&rarr;</span></button>
+          </form>
+          <p id="annual-status" class="status" role="status" aria-live="polite">Loading the annual scenario inputs…</p>
+          <div class="progress" id="annual-progress" hidden><progress aria-label="Annual simulation progress"></progress></div>
+        </aside>
+
+        <div class="output" id="annual-output" aria-label="Annual scenario results">
+          <div class="empty" id="annual-empty">
+            <h2>Annual water results</h2>
+            <p>Water demand, pumping, and changes in groundwater will appear here when the annual scenario is ready.</p>
+          </div>
+          <div id="annual-results" hidden>
+            <div class="result-heading">
+              <h2>Annual water results</h2>
+              <p id="annual-result-context" class="result-context"></p>
+              <button class="text-button export" data-export="annual" type="button">Download result JSON</button>
+            </div>
+            <div id="annual-metrics" class="metrics" aria-label="Annual water totals"></div>
+            <p id="annual-water-comparison" class="comparison" hidden></p>
+            <p id="annual-shortfall" class="shortfall" hidden></p>
+            <section class="card chart-card" aria-labelledby="annual-water-title">
+              <div class="card-heading">
+                <div><h3 id="annual-water-title">Water demand and pumping</h3><p>Monthly totals in million US gallons</p></div>
+              </div>
+              <div id="annual-water-chart" class="plot"></div>
+            </section>
+            <section class="card chart-card" aria-labelledby="groundwater-title">
+              <div class="card-heading">
+                <div><h3 id="groundwater-title">Regional groundwater</h3><p>Simulated change caused by the facility scenario</p></div>
+                <label id="groundwater-select-label" class="chart-select" hidden>Modeled aquifer unit <select id="groundwater-select"></select></label>
+              </div>
+              <div id="groundwater-content" class="groundwater-content">
+                <div id="groundwater-map" class="map" hidden></div>
+                <div id="groundwater-chart" class="plot"></div>
+              </div>
+              <p id="groundwater-note" class="chart-note">Each value represents a large model compartment. Individual well levels are outside this model.</p>
+            </section>
+            <div id="annual-warnings" class="warnings" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ideal" class="tab-panel" role="tabpanel" aria-labelledby="ideal-tab" hidden>
+      <div class="purpose">
+        <p><strong>One hypothetical day.</strong> Test how outdoor temperature, IT load, and cooling design change water use.</p>
+        <p>Midnight to midnight &middot; Teaching model</p>
+      </div>
+      <div class="workspace">
+        <aside class="inputs" aria-labelledby="ideal-input-title">
+          <div class="input-title">
+            <h2 id="ideal-input-title">Day inputs</h2>
+            <button class="text-button" type="button" data-reset="ideal" disabled>Reset</button>
+          </div>
+          <form id="ideal-form" data-mode="ideal">
+            <div id="ideal-controls" class="fields"></div>
+            <button class="run-button" type="submit" disabled>Run 24-hour day <span aria-hidden="true">&rarr;</span></button>
+          </form>
+          <p id="ideal-status" class="status" role="status" aria-live="polite">Loading the day inputs…</p>
+        </aside>
+
+        <div class="output" id="ideal-output" aria-label="Idealized day results">
+          <div class="empty" id="ideal-empty">
+            <h2>Daily cooling results</h2>
+            <p>The water-use curve and cooling performance for your hypothetical day will appear here.</p>
+          </div>
+          <div id="ideal-results" hidden>
+            <div class="result-heading">
+              <h2>Daily cooling results</h2>
+              <p id="ideal-result-context" class="result-context"></p>
+              <button class="text-button export" data-export="ideal" type="button">Download result JSON</button>
+            </div>
+            <div id="ideal-metrics" class="metrics" aria-label="Daily cooling totals"></div>
+            <p id="ideal-shortfall" class="shortfall" hidden></p>
+            <section class="card chart-card" aria-labelledby="ideal-water-title">
+              <div class="card-heading"><div><h3 id="ideal-water-title">Cooling water through the day</h3><p>Cumulative operating water, US gallons</p></div></div>
+              <div id="ideal-water-chart" class="plot"></div>
+            </section>
+            <section class="card chart-card" aria-labelledby="ideal-heat-title">
+              <div class="card-heading"><div><h3 id="ideal-heat-title">Outdoor and equipment temperatures</h3><p>One hour at a time, °F</p></div></div>
+              <div id="ideal-heat-chart" class="plot"></div>
+            </section>
+            <section class="card chart-card" aria-labelledby="ideal-groundwater-title" id="ideal-groundwater" hidden>
+              <div class="card-heading"><div><h3 id="ideal-groundwater-title">Illustrative groundwater demand</h3><p>One hypothetical day, with water assigned to groundwater and other supply</p></div></div>
+              <div id="ideal-groundwater-chart" class="plot"></div>
+              <p id="ideal-groundwater-note" class="chart-note">This exercise uses hypothetical groundwater storage and does not model individual wells.</p>
+            </section>
+            <div id="ideal-warnings" class="warnings" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading-results" class="interpretation" aria-labelledby="interpretation-title">
+      <div><h2 id="interpretation-title">How to read the results</h2><p>Two experiments with different boundaries</p></div>
+      <div class="reading-grid">
+        <article><h3>Annual watershed</h3><p>Shows the incremental effect of the chosen facility and supply assumptions over one weather year. Regional groundwater changes are screening estimates for model compartments. Site pumping records and observations would be needed to estimate changes at individual wells.</p></article>
+        <article><h3>Idealized day</h3><p>Changes temperature, load, and cooling controls over a 24-hour calculation. It separates the cooling calculation from the watershed so you can see when weather increases water demand or equipment temperature.</p></article>
+        <article><h3>Reading water volumes</h3><p>Intake is the water entering the facility. Consumption is water lost from the modeled water system, mainly through evaporation. Groundwater pumping is the portion assigned to modeled aquifer units and can differ from both totals.</p></article>
+      </div>
+      <div class="evidence" id="evidence" hidden><h3>Source material</h3><ul id="source-list"></ul></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap">Conceptual water and energy model &middot; El Paso County, Texas</div></footer>
+  <noscript><p class="wrap">Turn on JavaScript to run and explore the scenarios.</p></noscript>
+</body>
+</html>

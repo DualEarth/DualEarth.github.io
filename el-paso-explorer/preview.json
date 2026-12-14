@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "scope": "el_paso_annual",
+  "weather_year": 2023,
+  "inputs": {
+    "it_load_mw": 675.0,
+    "cooling_mode": "dry_first",
+    "groundwater_share_pct": 69.0
+  },
+  "summary": {
+    "hours": 8760,
+    "makeup_us_gal": 84037925.8032621,
+    "consumption_us_gal": 84037925.8032621,
+    "groundwater_withdrawal_us_gal": 57986168.80425085,
+    "external_supply_us_gal": 26051756.999011252,
+    "peak_period_makeup_us_gal": 1548645.003517831,
+    "cooling_electricity_mwh": 325430.93370168976,
+    "hours_with_unmet_room_cooling": 0.0,
+    "hours_with_unmet_liquid_cooling": 842.0,
+    "maximum_coolant_temperature_c": 45.717799241927615,
+    "coolant_target_temperature_c": 36.0,
+    "energy_residual_mw": 4.298783551348606e-13,
+    "service_limit_us_gal_per_day": 2500000.0,
+    "utility_benchmark_us_gal_per_day": 480000.0,
+    "sewer_discharge_us_gal": 0.0,
+    "water_residual_m3": -0.002607117437233325,
+    "max_groundwater_decline_m": 0.03186031605582684,
+    "campus_intake_status": "unknown_non_cooling_volume"
+  },
+  "timeseries": [
+    {
+      "label": "2023-01",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 0.0,
+      "cumulative_groundwater_withdrawal_us_gal": 0.0
+    },
+    {
+      "label": "2023-02",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 0.0,
+      "cumulative_groundwater_withdrawal_us_gal": 0.0
+    },
+    {
+      "label": "2023-03",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 0.0,
+      "cumulative_groundwater_withdrawal_us_gal": 0.0
+    },
+    {
+      "label": "2023-04",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 0.0,
+      "cumulative_groundwater_withdrawal_us_gal": 0.0
+    },
+    {
+      "label": "2023-05",
+      "makeup_us_gal": 4410484.383866966,
+      "consumption_us_gal": 4410484.383866966,
+      "groundwater_withdrawal_us_gal": 3043234.224868207,
+      "cumulative_makeup_us_gal": 4410484.383866966,
+      "cumulative_groundwater_withdrawal_us_gal": 3043234.224868207
+    },
+    {
+      "label": "2023-06",
+      "makeup_us_gal": 21048111.402718384,
+      "consumption_us_gal": 21048111.402718384,
+      "groundwater_withdrawal_us_gal": 14523196.867875688,
+      "cumulative_makeup_us_gal": 25458595.78658535,
+      "cumulative_groundwater_withdrawal_us_gal": 17566431.092743896
+    },
+    {
+      "label": "2023-07",
+      "makeup_us_gal": 29308160.781225123,
+      "consumption_us_gal": 29308160.781225123,
+      "groundwater_withdrawal_us_gal": 20222630.939045332,
+      "cumulative_makeup_us_gal": 54766756.567810476,
+      "cumulative_groundwater_withdrawal_us_gal": 37789062.03178923
+    },
+    {
+      "label": "2023-08",
+      "makeup_us_gal": 16977151.55448359,
+      "consumption_us_gal": 16977151.55448359,
+      "groundwater_withdrawal_us_gal": 11714234.572593678,
+      "cumulative_makeup_us_gal": 71743908.12229407,
+      "cumulative_groundwater_withdrawal_us_gal": 49503296.60438291
+    },
+    {
+      "label": "2023-09",
+      "makeup_us_gal": 12294017.680968037,
+      "consumption_us_gal": 12294017.680968037,
+      "groundwater_withdrawal_us_gal": 8482872.199867945,
+      "cumulative_makeup_us_gal": 84037925.8032621,
+      "cumulative_groundwater_withdrawal_us_gal": 57986168.80425085
+    },
+    {
+      "label": "2023-10",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 84037925.8032621,
+      "cumulative_groundwater_withdrawal_us_gal": 57986168.80425085
+    },
+    {
+      "label": "2023-11",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 84037925.8032621,
+      "cumulative_groundwater_withdrawal_us_gal": 57986168.80425085
+    },
+    {
+      "label": "2023-12",
+      "makeup_us_gal": 0.0,
+      "consumption_us_gal": 0.0,
+      "groundwater_withdrawal_us_gal": 0.0,
+      "cumulative_makeup_us_gal": 84037925.8032621,
+      "cumulative_groundwater_withdrawal_us_gal": 57986168.80425085
+    }
+  ],
+  "groundwater": {
+    "nodes": [
+      {
+        "id": "hueco_north:deep",
+        "name": "Hueco north",
+        "unit": "m",
+        "head_change_m": -0.0001474101957228413,
+        "monthly_head_change_m": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.0937170120305382e-05,
+          -3.853032467304729e-06,
+          -1.7922758388522197e-05,
+          -4.05011212478712e-05,
+          -6.670415882581437e-05,
+          -9.467852714806213e-05,
+          -0.00012098778597646742,
+          -0.0001474101957228413
+        ],
+        "withdrawal_us_gal": 0.0
+      },
+      {
+        "id": "hueco_municipal:deep",
+        "name": "Hueco municipal",
+        "unit": "m",
+        "head_change_m": -0.03186031605582684,
+        "monthly_head_change_m": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0019292949098144163,
+          -0.011050653059328397,
+          -0.02344048653185382,
+          -0.03012102900379432,
+          -0.03462102577486803,
+          -0.0336615846119912,
+          -0.03276165379838858,
+          -0.03186031605582684
+        ],
+        "withdrawal_us_gal": 38657445.86950051
+      },
+      {
+        "id": "hueco_south:deep",
+        "name": "Hueco south",
+        "unit": "m",
+        "head_change_m": -0.0011167809284415853,
+        "monthly_head_change_m": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.8401610759610776e-06,
+          -2.9718536097789183e-05,
+          -0.00013764261075266404,
+          -0.00031024796180645353,
+          -0.0005097228772683593,
+          -0.0007215055500182643,
+          -0.0009193837206566968,
+          -0.0011167809284415853
+        ],
+        "withdrawal_us_gal": 0.0
+      },
+      {
+        "id": "mesilla_boundary:deep",
+        "name": "Mesilla boundary",
+        "unit": "m",
+        "head_change_m": -0.00039968463147488364,
+        "monthly_head_change_m": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -6.286347797868075e-07,
+          -1.0194085007242393e-05,
+          -4.744683633362001e-05,
+          -0.00010762528449959063,
+          -0.0001780281083938462,
+          -0.00025397103945579147,
+          -0.0003262437758166925,
+          -0.00039968463147488364
+        ],
+        "withdrawal_us_gal": 0.0
+      },
+      {
+        "id": "mesilla_municipal:deep",
+        "name": "Mesilla municipal",
+        "unit": "m",
+        "head_change_m": -0.011492856414861308,
+        "monthly_head_change_m": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0006333382661978249,
+          -0.0036461057711676403,
+          -0.007805794369687646,
+          -0.010158210618328667,
+          -0.011821931060694624,
+          -0.011709330656003658,
+          -0.011602032700011478,
+          -0.011492856414861308
+        ],
+        "withdrawal_us_gal": 19328722.934750255
+      }
+    ],
+    "head_change_reference": "Deep groundwater head at each month end minus the matched no-facility result. The mapped units are conceptual compartments."
+  },
+  "notes": [
+    "Future full-build scenario under 2023 gridded weather. The selected IT load is the center of the assumed load schedule.",
+    "Water totals cover operational cooling. Commissioning fill, domestic use, irrigation, and other campus needs are outside these totals.",
+    "The default groundwater share comes from the utility's 2023 system mix. Changing it preserves the Hueco and Mesilla split within groundwater. Campus-specific or marginal utility dispatch is unknown.",
+    "Cooling demand and aquifer response depend on assumed plant ratings and aquifer properties. Hours with unmet cooling flag operating conditions that exceed the modeled plant's capacity.",
+    "Monthly series use UTC. Peak daily cooling makeup uses complete El Paso local days. The daily service limit and utility campus estimate are separate comparison values."
+  ]
+}

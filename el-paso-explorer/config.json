@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "annual": {
+    "available": true,
+    "defaults": {
+      "it_load_mw": 675.0,
+      "cooling_mode": "dry_first",
+      "groundwater_share_pct": 69.0
+    },
+    "bounds": {
+      "it_load_mw": [
+        0.0,
+        900.0
+      ],
+      "groundwater_share_pct": [
+        0.0,
+        100.0
+      ]
+    },
+    "cooling_modes": {
+      "dry_first": "Dry-first, with wet assist",
+      "dry_only": "Dry cooling only",
+      "weather_staged": "Weather-staged wet assist"
+    }
+  },
+  "ideal": {
+    "defaults": {
+      "minimum_temperature_c": 26.0,
+      "maximum_temperature_c": 44.0,
+      "relative_humidity_pct": 20.0,
+      "power_kw": 350.0,
+      "cooling_mode": "dry_first",
+      "groundwater_share_pct": 69.0
+    },
+    "bounds": {
+      "minimum_temperature_c": [
+        -5,
+        38
+      ],
+      "maximum_temperature_c": [
+        0,
+        50
+      ],
+      "relative_humidity_pct": [
+        5,
+        100
+      ],
+      "power_kw": [
+        0,
+        600
+      ],
+      "groundwater_share_pct": [
+        0.0,
+        100.0
+      ]
+    },
+    "cooling_modes": {
+      "dry_first": "Dry-first, with wet assist",
+      "dry_only": "Dry cooling only",
+      "weather_staged": "Weather-staged wet assist"
+    }
+  }
+}
