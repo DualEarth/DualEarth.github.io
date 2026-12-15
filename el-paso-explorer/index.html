@@ -30,7 +30,7 @@
   <main id="explorer" class="wrap">
     <section class="intro" aria-labelledby="title">
       <h1 id="title">El Paso data center<br><span>water explorer</span></h1>
-      <p>Explore how computing load, cooling choices, and water supply affect water demand and regional groundwater in El Paso.</p>
+      <p>Explore how computing load, weather, and water supply affect cooling water demand and regional groundwater in El Paso.</p>
     </section>
 
     <div class="tab-bar" role="tablist" aria-label="Simulation type">
@@ -40,7 +40,7 @@
 
     <section id="annual" class="tab-panel" role="tabpanel" aria-labelledby="annual-tab">
       <div class="purpose">
-        <p><strong>The full campus over one modeled year.</strong> Compare the facility scenario with the same watershed without the facility.</p>
+        <p><strong>The full campus over one modeled year.</strong> Compare the watershed with and without the facility. The assumed plant runs dry cooling first and adds wet assist as needed.</p>
         <p>Weather from 2023 &middot; Screening estimates</p>
       </div>
       <div class="workspace">
@@ -69,7 +69,7 @@
               <button class="text-button export" data-export="annual" type="button">Download result JSON</button>
             </div>
             <div id="annual-metrics" class="metrics" aria-label="Annual water totals"></div>
-            <p id="annual-module-scale" class="comparison" hidden></p>
+            <p id="annual-module-scale" class="comparison">The Idealized day tab uses the same assumed campus cooling plant.</p>
             <p id="annual-water-comparison" class="comparison" hidden></p>
             <p id="annual-shortfall" class="shortfall" hidden></p>
             <section id="annual-daily-water" class="card chart-card" aria-labelledby="annual-daily-water-title" hidden></section>
@@ -118,7 +118,7 @@
 
     <section id="ideal" class="tab-panel" role="tabpanel" aria-labelledby="ideal-tab" hidden>
       <div class="purpose">
-        <p><strong>The campus over one hypothetical day.</strong> Choose the campus IT load. One representative module is simulated, and its cooling water is scaled up to the campus.</p>
+        <p><strong>The annual campus cooling plant over one hypothetical day.</strong> Set a constant campus IT load and a synthetic weather profile. The plant runs dry cooling first and adds wet assist as needed.</p>
         <p>Midnight to midnight &middot; Teaching model</p>
       </div>
       <div class="workspace">
@@ -148,11 +148,11 @@
             <p id="ideal-shortfall" class="shortfall" hidden></p>
             <section id="ideal-daily-water" class="card chart-card" aria-labelledby="ideal-daily-water-title" hidden></section>
             <section class="card chart-card" aria-labelledby="ideal-module-title">
-              <div class="card-heading"><h3 id="ideal-module-title">Cooling results for one module</h3></div>
-              <div id="ideal-metrics" class="metrics" aria-label="One module’s daily cooling totals"></div>
+              <div class="card-heading"><div><h3 id="ideal-module-title">Per-module cooling results</h3><p id="ideal-module-note"></p></div></div>
+              <div id="ideal-metrics" class="metrics" aria-label="Per-module daily cooling totals"></div>
             </section>
             <section class="card chart-card" aria-labelledby="ideal-water-title">
-              <div class="card-heading"><div><h3 id="ideal-water-title">One module’s cooling water through the day</h3><p>Cumulative cooling water, US gallons</p></div></div>
+              <div class="card-heading"><div><h3 id="ideal-water-title">Cooling water through the day per module</h3><p>Cumulative cooling water, US gallons</p></div></div>
               <div id="ideal-water-chart" class="plot"></div>
             </section>
             <section class="card chart-card" aria-labelledby="ideal-heat-title">
@@ -160,7 +160,7 @@
               <div id="ideal-heat-chart" class="plot"></div>
             </section>
             <section class="card chart-card" aria-labelledby="ideal-groundwater-title" id="ideal-groundwater" hidden>
-              <div class="card-heading"><div><h3 id="ideal-groundwater-title">Illustrative groundwater response for one module</h3><p>One hypothetical day, with water assigned to groundwater and other supply</p></div></div>
+              <div class="card-heading"><div><h3 id="ideal-groundwater-title">Illustrative groundwater response to one module’s share</h3><p>One hypothetical day, with water assigned to groundwater and other supply</p></div></div>
               <div id="ideal-groundwater-chart" class="plot"></div>
               <p id="ideal-groundwater-note" class="chart-note">This exercise uses hypothetical groundwater storage and does not model individual wells.</p>
             </section>
@@ -174,7 +174,7 @@
       <div><h2 id="interpretation-title">How to read the results</h2><p>Two experiments with different boundaries</p></div>
       <div class="reading-grid">
         <article><h3>Annual watershed</h3><p>Shows the incremental effect of the chosen facility and supply assumptions over one weather year. Regional groundwater changes are screening estimates for model compartments. Site pumping records and observations would be needed to estimate changes at individual wells.</p></article>
-        <article><h3>Idealized day</h3><p>Changes temperature, load, and cooling controls over a 24-hour calculation. It separates the cooling calculation from the watershed so you can see when weather increases water demand or equipment temperature.</p></article>
+        <article><h3>Idealized day</h3><p>Runs the same cooling plant with a constant computing load and hypothetical weather for 24 hours. Wet assist depends on the heat load and how much cooling the plant can deliver at the chosen temperature and humidity.</p></article>
         <article><h3>Reading water volumes</h3><p>Intake is the water entering the facility. Consumption is water lost from the modeled water system, mainly through evaporation. Groundwater pumping is the portion assigned to modeled aquifer units and can differ from both totals.</p></article>
       </div>
       <div class="evidence" id="evidence" hidden><h3>Source material</h3><ul id="source-list"></ul></div>

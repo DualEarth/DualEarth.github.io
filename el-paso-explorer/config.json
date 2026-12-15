@@ -18,9 +18,7 @@
       ]
     },
     "cooling_modes": {
-      "dry_first": "Dry-first, with wet assist",
-      "dry_only": "Dry cooling only",
-      "weather_staged": "Weather-staged wet assist"
+      "dry_first": "Dry-first, with wet assist"
     }
   },
   "ideal": {
@@ -55,9 +53,7 @@
       ]
     },
     "cooling_modes": {
-      "dry_first": "Dry-first, with wet assist",
-      "dry_only": "Dry cooling only",
-      "weather_staged": "Weather-staged wet assist"
+      "dry_first": "Dry-first, with wet assist"
     }
   }
 }

@@ -6,7 +6,6 @@ const green = "#235b47";
 const rust = "#a1472e";
 const blue = "#38577c";
 const feetPerMeter = 3.280839895;
-const referenceModulePowerKw = 350;
 const householdGallonsPerDay = 212;
 const olympicPoolGallons = 50 * 25 * 2.5 / 0.003785411784;
 const pecanGallonsPerAcrePerDay = 5 * 325851 / 365;
@@ -87,6 +86,7 @@ function renderInputs(mode, parameters) {
   const fields = $(`${mode}-controls`);
   fields.replaceChildren();
   for (const [key, value] of Object.entries(parameters.defaults)) {
+    if (key === "cooling_mode" && Object.keys(parameters.cooling_modes).length === 1) continue;
     const [labelText, description, unit, step, convert = (value) => value] = controlDetails[key] ?? [key];
     const field = element("div", "field");
     const name = `${mode}-${key}`;
@@ -241,19 +241,16 @@ function drawMetrics(target, metrics) {
   });
 }
 
-function renderDailyWater(mode, dailyGallons, description) {
+function renderDailyWater(mode, dailyGallons) {
   const target = $(`${mode}-daily-water`);
   target.hidden = !Number.isFinite(dailyGallons);
   if (target.hidden) return;
 
   const annual = mode === "annual";
   const heading = element("div", "card-heading");
-  const label = element("div");
-  const title = element("h3", null, annual ? "Cooling water on an average campus day" : "Projected campus cooling water for this day");
+  const title = element("h3", null, annual ? "Cooling water on an average campus day" : "Campus cooling water for this day");
   title.id = `${mode}-daily-water-title`;
-  label.append(title);
-  if (description) label.append(element("p", null, description));
-  heading.append(label);
+  heading.append(title);
   const metrics = element("div", "metrics");
   const pools = dailyGallons / olympicPoolGallons;
   drawMetrics(metrics, [
@@ -305,13 +302,6 @@ function showResults(mode, result, preview) {
       ["Groundwater pumping", millionGallons(summary.groundwater_withdrawal_us_gal), "million US gal"],
       ["Largest year-end decline", scale(summary.max_groundwater_decline_m, feetPerMeter), "feet in a model compartment", 3],
     ]);
-    const moduleScale = $("annual-module-scale");
-    const moduleCount = scale(input.it_load_mw, 1000 / referenceModulePowerKw);
-    moduleScale.hidden = moduleCount === null;
-    if (!moduleScale.hidden) {
-      const roundedCount = number(Number(moduleCount.toPrecision(3)), 0);
-      moduleScale.textContent = `The selected campus IT load is equivalent to about ${roundedCount} reference modules at ${referenceModulePowerKw} kW each. The campus model calculates water use separately.`;
-    }
     const comparison = $("annual-water-comparison");
     const referenceValues = [
       ["Peak modeled cooling day", summary.peak_period_makeup_us_gal, "US gal"],
@@ -338,10 +328,10 @@ function showResults(mode, result, preview) {
       ["Cooling electricity", summary.cooling_electricity_mwh, "MWh in 24 hours", 2],
       ["Peak coolant state", fahrenheit(summary.maximum_coolant_temperature_c), "°F, effective model temperature"],
     ]);
-    const projection = campusDay
-      ? `The same-day projection multiplies one module’s water use by ${number(campusDay.module_count, 0)}. Every module uses the same settings and operates at ${number(campusDay.module_it_load_kw)} kW IT.`
+    $("ideal-module-note").textContent = campusDay
+      ? `Water and electricity totals are campus results divided by ${number(campusDay.module_count, 0)} reference modules. The selected load is ${number(campusDay.module_it_load_kw)} kW IT per module.`
       : "";
-    renderDailyWater("ideal", campusDay?.makeup_us_gal, projection);
+    renderDailyWater("ideal", campusDay?.makeup_us_gal);
   }
   renderNotes(mode, result);
   redrawVisibleCharts();
@@ -494,7 +484,7 @@ function idealCharts() {
       }],
     });
     const water = number(result.summary.groundwater_withdrawal_us_gal, 0);
-    $("ideal-groundwater-note").textContent = `The single module is assigned ${water} US gal from groundwater. The simplified storage calculation illustrates a one-day response independent of the regional watershed model.`;
+    $("ideal-groundwater-note").textContent = `One module’s share is ${water} US gal from groundwater. The simplified storage calculation illustrates a one-day response independent of the regional watershed model.`;
   }
 }
 
