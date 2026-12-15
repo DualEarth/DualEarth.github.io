@@ -28,7 +28,7 @@
       "minimum_temperature_c": 26.0,
       "maximum_temperature_c": 44.0,
       "relative_humidity_pct": 20.0,
-      "power_kw": 350.0,
+      "it_load_mw": 675.0,
       "cooling_mode": "dry_first",
       "groundwater_share_pct": 69.0
     },
@@ -45,9 +45,9 @@
         5,
         100
       ],
-      "power_kw": [
-        0,
-        600
+      "it_load_mw": [
+        0.0,
+        900.0
       ],
       "groundwater_share_pct": [
         0.0,

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Copyright © 2026 Jonathan Frame and project contributors -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,17 +12,24 @@
 </head>
 <body>
   <a class="skip-link" href="#explorer">Skip to the explorer</a>
-  <div class="model-disclaimer" role="note"><div class="wrap"><strong>This model is based on simplifying assumptions and should not be used for policy decisions.</strong></div></div>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <span>El Paso County <span class="muted-mark" aria-hidden="true">/</span> Texas</span>
-      <a href="#reading-results">Methods &amp; interpretation</a>
+  <div class="model-disclaimer" role="note">
+    <div class="wrap">
+      <strong>This model is based on simplifying assumptions and should not be used for policy decisions.</strong>
     </div>
+  </div>
+  <header class="masthead">
+    <nav class="wrap masthead-inner" aria-label="Site navigation">
+      <a class="masthead-home" href="https://dualearth.github.io/">
+        <img src="dualearth-logo.png" width="36" height="36" alt="">
+        <span>DualEarth home</span>
+      </a>
+      <a href="#reading-results">Methods &amp; interpretation</a>
+    </nav>
   </header>
 
   <main id="explorer" class="wrap">
     <section class="intro" aria-labelledby="title">
-      <h1 id="title">El Paso data center<br><em>water explorer</em></h1>
+      <h1 id="title">El Paso data center<br><span>water explorer</span></h1>
       <p>Explore how computing load, cooling choices, and water supply affect water demand and regional groundwater in El Paso.</p>
     </section>
 
@@ -32,7 +40,7 @@
 
     <section id="annual" class="tab-panel" role="tabpanel" aria-labelledby="annual-tab">
       <div class="purpose">
-        <p><strong>One modeled year.</strong> Compare a facility scenario with the same watershed without the facility.</p>
+        <p><strong>The full campus over one modeled year.</strong> Compare the facility scenario with the same watershed without the facility.</p>
         <p>Weather from 2023 &middot; Screening estimates</p>
       </div>
       <div class="workspace">
@@ -61,8 +69,10 @@
               <button class="text-button export" data-export="annual" type="button">Download result JSON</button>
             </div>
             <div id="annual-metrics" class="metrics" aria-label="Annual water totals"></div>
+            <p id="annual-module-scale" class="comparison" hidden></p>
             <p id="annual-water-comparison" class="comparison" hidden></p>
             <p id="annual-shortfall" class="shortfall" hidden></p>
+            <section id="annual-daily-water" class="card chart-card" aria-labelledby="annual-daily-water-title" hidden></section>
             <section class="card chart-card" aria-labelledby="annual-water-title">
               <div class="card-heading">
                 <div><h3 id="annual-water-title">Water demand and pumping</h3><p>Monthly totals in million US gallons</p></div>
@@ -88,6 +98,7 @@
             </div>
             <p id="annual-weather-status" class="weather-status" role="status">Loading the annual weather record…</p>
             <div id="annual-weather-content" hidden>
+              <p id="annual-weather-water-note" class="chart-note"></p>
               <div class="weather-plot">
                 <h4>Daily air-temperature range</h4>
                 <p>Daily high and low, °F</p>
@@ -107,7 +118,7 @@
 
     <section id="ideal" class="tab-panel" role="tabpanel" aria-labelledby="ideal-tab" hidden>
       <div class="purpose">
-        <p><strong>One hypothetical day.</strong> Test how outdoor temperature, IT load, and cooling design change water use.</p>
+        <p><strong>The campus over one hypothetical day.</strong> Choose the campus IT load. One representative module is simulated, and its cooling water is scaled up to the campus.</p>
         <p>Midnight to midnight &middot; Teaching model</p>
       </div>
       <div class="workspace">
@@ -130,14 +141,18 @@
           </div>
           <div id="ideal-results" hidden>
             <div class="result-heading">
-              <h2>Daily cooling results</h2>
+              <h2>Idealized campus day</h2>
               <p id="ideal-result-context" class="result-context"></p>
               <button class="text-button export" data-export="ideal" type="button">Download result JSON</button>
             </div>
-            <div id="ideal-metrics" class="metrics" aria-label="Daily cooling totals"></div>
             <p id="ideal-shortfall" class="shortfall" hidden></p>
+            <section id="ideal-daily-water" class="card chart-card" aria-labelledby="ideal-daily-water-title" hidden></section>
+            <section class="card chart-card" aria-labelledby="ideal-module-title">
+              <div class="card-heading"><h3 id="ideal-module-title">Cooling results for one module</h3></div>
+              <div id="ideal-metrics" class="metrics" aria-label="One module’s daily cooling totals"></div>
+            </section>
             <section class="card chart-card" aria-labelledby="ideal-water-title">
-              <div class="card-heading"><div><h3 id="ideal-water-title">Cooling water through the day</h3><p>Cumulative operating water, US gallons</p></div></div>
+              <div class="card-heading"><div><h3 id="ideal-water-title">One module’s cooling water through the day</h3><p>Cumulative cooling water, US gallons</p></div></div>
               <div id="ideal-water-chart" class="plot"></div>
             </section>
             <section class="card chart-card" aria-labelledby="ideal-heat-title">
@@ -145,7 +160,7 @@
               <div id="ideal-heat-chart" class="plot"></div>
             </section>
             <section class="card chart-card" aria-labelledby="ideal-groundwater-title" id="ideal-groundwater" hidden>
-              <div class="card-heading"><div><h3 id="ideal-groundwater-title">Illustrative groundwater demand</h3><p>One hypothetical day, with water assigned to groundwater and other supply</p></div></div>
+              <div class="card-heading"><div><h3 id="ideal-groundwater-title">Illustrative groundwater response for one module</h3><p>One hypothetical day, with water assigned to groundwater and other supply</p></div></div>
               <div id="ideal-groundwater-chart" class="plot"></div>
               <p id="ideal-groundwater-note" class="chart-note">This exercise uses hypothetical groundwater storage and does not model individual wells.</p>
             </section>
@@ -165,7 +180,17 @@
       <div class="evidence" id="evidence" hidden><h3>Source material</h3><ul id="source-list"></ul></div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap">Conceptual water and energy model &middot; El Paso County, Texas</div></footer>
+  <template id="daily-water-benchmarks">
+    <p class="chart-note">The comparisons use 212 US gal per El Paso single-family home per day, a 50 × 25 × 2.5 m pool, and about 5 acre-feet of water applied per acre of pecans in one year. The pecan comparison spreads that volume across the year. Actual irrigation varies by season. <a href="https://www.epwater.org/ep-water/uploads/Financial/fy2026-27-budget-book-for-web.pdf#page=20">El Paso Water</a> · <a href="https://resources.fina.org/fina/document/2024/06/28/0bf21e04-140a-47aa-810f-ba6ee648ff9c/AQUA-Pool-Certification-Swimming_NEW.pdf#page=8">World Aquatics</a> · <a href="https://par.nsf.gov/servlets/purl/10132469#page=2">Regional irrigation study</a></p>
+  </template>
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-university">University of Alabama</p>
+      <p>Department of Geological Sciences</p>
+      <p>&copy; 2026 Dynamic Earth Simulation Laboratory</p>
+      <p><a href="https://www.ua.edu/disclaimer/">Site Disclaimer</a></p>
+    </div>
+  </footer>
   <noscript><p class="wrap">Turn on JavaScript to run and explore the scenarios.</p></noscript>
 </body>
 </html>

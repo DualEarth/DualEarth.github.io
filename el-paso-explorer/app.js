@@ -1,3 +1,4 @@
+// Copyright © 2026 Jonathan Frame and project contributors
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -5,6 +6,10 @@ const green = "#235b47";
 const rust = "#a1472e";
 const blue = "#38577c";
 const feetPerMeter = 3.280839895;
+const referenceModulePowerKw = 350;
+const householdGallonsPerDay = 212;
+const olympicPoolGallons = 50 * 25 * 2.5 / 0.003785411784;
+const pecanGallonsPerAcrePerDay = 5 * 325851 / 365;
 const fahrenheit = (celsius) => Number.isFinite(celsius) ? celsius * 9 / 5 + 32 : null;
 const millionGallons = (gallons) => Number.isFinite(gallons) ? gallons / 1e6 : null;
 const number = (value, digits = 1) => Number.isFinite(value)
@@ -12,8 +17,7 @@ const number = (value, digits = 1) => Number.isFinite(value)
   : "Unavailable";
 
 const controlDetails = {
-  it_load_mw: ["IT power", "Electrical load from computing. Cooling and other facility electricity are calculated separately.", "MW", 5],
-  power_kw: ["IT power", "The computing load stays constant throughout the idealized day.", "kW", 10],
+  it_load_mw: ["Campus IT power", "Total electrical load from computing across the campus. Cooling and other facility electricity are calculated separately.", "MW", 5],
   groundwater_share_pct: ["Groundwater share of supply", "The share of cooling makeup assigned to groundwater. The rest is supplied across the modeled boundary.", "%", 1],
   cooling_mode: ["Cooling operation", "Dry first adds evaporative assistance when dry cooling alone falls short. Weather staged adds assistance as outdoor air warms."],
   minimum_temperature_c: ["Outdoor low", "The lowest air temperature during the hypothetical day.", "°F", 0.5, fahrenheit],
@@ -224,8 +228,7 @@ function downloadResult(mode) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function drawMetrics(id, metrics) {
-  const target = $(id);
+function drawMetrics(target, metrics) {
   target.replaceChildren();
   metrics.forEach(([label, value, unit, digits], index) => {
     const card = element("div", `metric${index === 0 ? " emphasis" : ""}`);
@@ -236,6 +239,30 @@ function drawMetrics(id, metrics) {
     );
     target.append(card);
   });
+}
+
+function renderDailyWater(mode, dailyGallons, description) {
+  const target = $(`${mode}-daily-water`);
+  target.hidden = !Number.isFinite(dailyGallons);
+  if (target.hidden) return;
+
+  const annual = mode === "annual";
+  const heading = element("div", "card-heading");
+  const label = element("div");
+  const title = element("h3", null, annual ? "Cooling water on an average campus day" : "Projected campus cooling water for this day");
+  title.id = `${mode}-daily-water-title`;
+  label.append(title);
+  if (description) label.append(element("p", null, description));
+  heading.append(label);
+  const metrics = element("div", "metrics");
+  const pools = dailyGallons / olympicPoolGallons;
+  drawMetrics(metrics, [
+    ["Cooling makeup", dailyGallons, "US gal per 24 hours", 0],
+    ["Typical El Paso homes", dailyGallons / householdGallonsPerDay, "one day of water use each", 0],
+    ["Olympic-size pool", pools >= 1 ? pools : pools * 100, pools >= 1 ? "pool volumes" : "% of one pool’s volume", pools >= 1 ? 2 : 1],
+    ["Pecan orchards", dailyGallons / pecanGallonsPerAcrePerDay, "acres at annual-average irrigation", 1],
+  ]);
+  target.replaceChildren(heading, metrics, $("daily-water-benchmarks").content.cloneNode(true));
 }
 
 function shortfallNote(summary) {
@@ -264,19 +291,27 @@ function showResults(mode, result, preview) {
   $(`${mode}-results`).hidden = false;
   const summary = result.summary;
   const input = result.inputs || {};
+  const campusDay = result.campus_day;
   const names = current.parameters.cooling_modes;
   const coolingName = names[input.cooling_mode] || "";
   const details = mode === "annual"
     ? [`${number(input.it_load_mw)} MW IT`, coolingName, `${number(input.groundwater_share_pct)}% groundwater share`]
-    : [`${number(input.power_kw, 0)} kW IT`, coolingName, `${number(fahrenheit(input.minimum_temperature_c))}–${number(fahrenheit(input.maximum_temperature_c))} °F`];
+    : [`${number(campusDay?.it_load_mw)} MW campus IT`, coolingName, `${number(fahrenheit(input.minimum_temperature_c))}–${number(fahrenheit(input.maximum_temperature_c))} °F`];
   $(`${mode}-result-context`).textContent = [preview ? "Saved reference run" : "Scenario result", ...details].filter(Boolean).join(" · ");
   if (mode === "annual") {
-    drawMetrics("annual-metrics", [
+    drawMetrics($("annual-metrics"), [
       ["Cooling makeup", millionGallons(summary.makeup_us_gal), "million US gal"],
       ["Cooling consumption", millionGallons(summary.consumption_us_gal), "million US gal"],
       ["Groundwater pumping", millionGallons(summary.groundwater_withdrawal_us_gal), "million US gal"],
       ["Largest year-end decline", scale(summary.max_groundwater_decline_m, feetPerMeter), "feet in a model compartment", 3],
     ]);
+    const moduleScale = $("annual-module-scale");
+    const moduleCount = scale(input.it_load_mw, 1000 / referenceModulePowerKw);
+    moduleScale.hidden = moduleCount === null;
+    if (!moduleScale.hidden) {
+      const roundedCount = number(Number(moduleCount.toPrecision(3)), 0);
+      moduleScale.textContent = `The selected campus IT load is equivalent to about ${roundedCount} reference modules at ${referenceModulePowerKw} kW each. The campus model calculates water use separately.`;
+    }
     const comparison = $("annual-water-comparison");
     const referenceValues = [
       ["Peak modeled cooling day", summary.peak_period_makeup_us_gal, "US gal"],
@@ -293,14 +328,20 @@ function showResults(mode, result, preview) {
     }
     renderGroundwaterControls(nodes);
     renderMap();
+    renderDailyWater("annual", summary.hours > 0
+      ? scale(summary.makeup_us_gal, 24 / summary.hours) : null);
   } else {
-    drawMetrics("ideal-metrics", [
+    drawMetrics($("ideal-metrics"), [
       ["Cooling makeup", summary.makeup_us_gal, "US gal in 24 hours", 0],
       ["Cooling consumption", summary.consumption_us_gal, "US gal in 24 hours", 0],
       ["Assigned groundwater", summary.groundwater_withdrawal_us_gal, "US gal in 24 hours", 0],
       ["Cooling electricity", summary.cooling_electricity_mwh, "MWh in 24 hours", 2],
       ["Peak coolant state", fahrenheit(summary.maximum_coolant_temperature_c), "°F, effective model temperature"],
     ]);
+    const projection = campusDay
+      ? `The same-day projection multiplies one module’s water use by ${number(campusDay.module_count, 0)}. Every module uses the same settings and operates at ${number(campusDay.module_it_load_kw)} kW IT.`
+      : "";
+    renderDailyWater("ideal", campusDay?.makeup_us_gal, projection);
   }
   renderNotes(mode, result);
   redrawVisibleCharts();
@@ -353,7 +394,7 @@ function renderWeather(data) {
   const year = data.weather_year || days[0].date.slice(0, 4);
   const zone = data.time_zone || "the model's local time zone";
   const source = data.source ? `Source: ${data.source}. ` : "Source: the hourly weather forcing bundled with this El Paso model. ";
-  $("annual-weather-note").textContent = `${source}${days.length} complete local civil days from ${year} are shown in ${zone}. Daily extrema and means use complete 24-hour days; partial days are omitted.`;
+  $("annual-weather-note").textContent = `${source}${days.length} complete local days from ${year} are shown in ${zone}. Partial days are omitted.`;
   if (state.active === "annual") requestAnimationFrame(renderWeatherCharts);
 }
 
@@ -366,19 +407,33 @@ function renderWeatherError(error) {
 function renderWeatherCharts() {
   const days = state.weather?.days;
   if (!days?.length || $("annual-weather-content").hidden) return;
+  const result = modes.annual.result;
+  const makeup = new Map(
+    (result?.daily_cooling_makeup ?? [])
+      .filter((day) => Number.isFinite(day.makeup_us_gal) && day.makeup_us_gal >= 0)
+      .map((day) => [day.date, day.makeup_us_gal]),
+  );
+  const waterValues = days.map((day) => makeup.get(day.date) ?? null);
+  const waterSeries = waterValues.some(Number.isFinite) ? {
+    label: "Daily cooling makeup", color: "#654580", dashed: true,
+    values: waterValues, units: "US gal", tickDivisor: 1000,
+  } : null;
+  $("annual-weather-water-note").textContent = waterSeries
+    ? "The purple line shows daily cooling makeup for this annual run. Read the right axis in thousands of US gallons, or select a date to see the volume in US gallons."
+    : "Run the annual scenario to show cooling makeup alongside the weather.";
   const labels = days.map((day) => civilDateLabel(day.date));
   const xTicks = weatherMonthTicks(days);
   plot($("annual-temperature-chart"), {
-    label: "Daily minimum and maximum air temperature in the annual weather forcing",
-    labels, xTicks, units: "°F", digits: 1,
+    label: waterSeries ? "Daily air temperature and cooling makeup" : "Daily minimum and maximum air temperature",
+    labels, xTicks, units: "°F", digits: 1, rightSeries: waterSeries,
     series: [
       {label: "Daily high", color: rust, values: days.map((day) => fahrenheit(day.maximum_temperature_c))},
       {label: "Daily low", color: blue, values: days.map((day) => fahrenheit(day.minimum_temperature_c))},
     ],
   });
   plot($("annual-humidity-chart"), {
-    label: "Daily mean relative humidity in the annual weather forcing",
-    labels, xTicks, units: "%", digits: 1,
+    label: waterSeries ? "Daily relative humidity and cooling makeup" : "Daily mean relative humidity",
+    labels, xTicks, units: "%", digits: 1, rightSeries: waterSeries,
     series: [{label: "Mean relative humidity", color: green, values: days.map((day) => day.mean_relative_humidity_pct)}],
   });
 }
@@ -439,7 +494,7 @@ function idealCharts() {
       }],
     });
     const water = number(result.summary.groundwater_withdrawal_us_gal, 0);
-    $("ideal-groundwater-note").textContent = `This run assigns ${water} US gal to groundwater. The simplified storage calculation illustrates a one-day response independent of the regional watershed model.`;
+    $("ideal-groundwater-note").textContent = `The single module is assigned ${water} US gal from groundwater. The simplified storage calculation illustrates a one-day response independent of the regional watershed model.`;
   }
 }
 
@@ -480,20 +535,7 @@ function redrawVisibleCharts() {
   else idealCharts();
 }
 
-function plot(target, {label, labels, units, series, zero = false, digits = 2, xTicks = null}) {
-  const activeSeries = series.filter((item) => item.values.some(Number.isFinite));
-  const values = activeSeries.flatMap((item) => item.values.filter(Number.isFinite));
-  if (!labels.length || !values.length) {
-    target.replaceChildren(element("p", "plot-empty", "No values are available for this chart."));
-    return;
-  }
-  const selectedIndex = Number(target.querySelector("input[type=range]")?.value ?? labels.length - 1);
-  const toggleable = activeSeries.length > 1;
-  const hiddenSeries = toggleable ? hiddenSeriesByChart.get(target.id) || new Set() : new Set();
-  if (toggleable) hiddenSeriesByChart.set(target.id, hiddenSeries);
-  target.replaceChildren();
-  const width = Math.max(230, Math.round(target.clientWidth || 690));
-  const height = width < 400 ? 177 : 207;
+function plotScale(values, {zero, digits, tickDivisor = 1}) {
   let lower = Math.min(...values);
   let upper = Math.max(...values);
   if (zero) {
@@ -501,29 +543,62 @@ function plot(target, {label, labels, units, series, zero = false, digits = 2, x
     upper = Math.max(0, upper);
   }
   if (lower === upper) {
-    if (!zero) lower -= 1;
-    upper += 1;
+    if (!zero) lower -= tickDivisor;
+    upper += tickDivisor;
   }
   const roughStep = (upper - lower) / 4;
   const magnitude = 10 ** Math.floor(Math.log10(roughStep));
   const step = ([1, 2, 2.5, 5, 10].find((item) => item * magnitude >= roughStep) || 10) * magnitude;
   lower = Math.floor(lower / step) * step;
   upper = Math.ceil(upper / step) * step;
-  const places = Math.max(digits, Math.max(0, 1 - Math.floor(Math.log10(step))));
-  const maxLabelLength = Math.max(number(lower, places).length, number(upper, places).length);
-  const left = Math.min(68, Math.max(32, maxLabelLength * 6 + 11));
-  const right = width - 24;
+  const places = Math.max(digits, 0, 1 - Math.floor(Math.log10(step / tickDivisor)));
+  const tickLabel = (value) => number(value / tickDivisor, places);
+  const maxLabelLength = Math.max(tickLabel(lower).length, tickLabel(upper).length);
+  const ticks = Array.from({length: Math.round((upper - lower) / step) + 1},
+    (_, tick) => Number((lower + tick * step).toPrecision(10)));
+  return {lower, upper, places, ticks, tickLabel, margin: Math.min(68, Math.max(32, maxLabelLength * 6 + 11))};
+}
+
+function plot(target, {label, labels, units, series, zero = false, digits = 2, xTicks = null, rightSeries = null}) {
+  const activeSeries = series.filter((item) => item.values.some(Number.isFinite));
+  const values = activeSeries.flatMap((item) => item.values.filter(Number.isFinite));
+  if (!labels.length || !values.length) {
+    target.replaceChildren(element("p", "plot-empty", "No values are available for this chart."));
+    return;
+  }
+  const leftScale = plotScale(values, {zero, digits});
+  const rightValues = rightSeries?.values.filter(Number.isFinite) ?? [];
+  const rightScale = rightValues.length
+    ? plotScale(rightValues, {zero: true, digits: 0, tickDivisor: rightSeries.tickDivisor})
+    : null;
+  if (rightScale) activeSeries.push(rightSeries);
+  const selectedIndex = Number(target.querySelector("input[type=range]")?.value ?? labels.length - 1);
+  const toggleable = activeSeries.length > 1;
+  const hiddenSeries = toggleable ? hiddenSeriesByChart.get(target.id) || new Set() : new Set();
+  if (toggleable) hiddenSeriesByChart.set(target.id, hiddenSeries);
+  target.replaceChildren();
+  const width = Math.max(230, Math.round(target.clientWidth || 690));
+  const height = width < 400 ? 177 : 207;
+  const left = leftScale.margin;
+  const right = width - (rightScale?.margin ?? 24);
   const top = 10;
   const bottom = height - 26;
   const x = (index) => left + (right - left) * index / Math.max(1, labels.length - 1);
-  const y = (value) => bottom - (bottom - top) * (value - lower) / (upper - lower);
+  const y = (value, scale = leftScale) =>
+    bottom - (bottom - top) * (value - scale.lower) / (scale.upper - scale.lower);
   const chart = svgElement("svg", {viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": label});
-  const tickCount = Math.round((upper - lower) / step);
-  for (let tick = 0; tick <= tickCount; tick++) {
-    const value = Number((lower + tick * step).toPrecision(10));
+  for (const value of leftScale.ticks) {
     const row = y(value);
     chart.append(svgElement("line", {x1: left, x2: right, y1: row, y2: row, class: value === 0 ? "axis-line" : "grid-line"}));
-    chart.append(svgElement("text", {x: left - 7, y: row + 4, "text-anchor": "end"}, number(value, places)));
+    chart.append(svgElement("text", {x: left - 7, y: row + 4, "text-anchor": "end"}, leftScale.tickLabel(value)));
+  }
+  if (rightScale) {
+    chart.append(svgElement("line", {x1: right, x2: right, y1: top, y2: bottom, stroke: rightSeries.color}));
+    for (const value of rightScale.ticks) {
+      const row = y(value, rightScale);
+      chart.append(svgElement("line", {x1: right, x2: right + 4, y1: row, y2: row, stroke: rightSeries.color}));
+      chart.append(svgElement("text", {x: right + 7, y: row + 4, class: "right-axis-label"}, rightScale.tickLabel(value)));
+    }
   }
   const displayedTicks = Math.min(labels.length - 1, Math.max(1, Math.floor((right - left) / 52)));
   let axisTicks;
@@ -542,12 +617,13 @@ function plot(target, {label, labels, units, series, zero = false, digits = 2, x
 
   const paths = new Map();
   for (const item of activeSeries) {
+    const axis = item === rightSeries ? rightScale : leftScale;
     let previousValid = false;
     const path = item.values.map((value, index) => {
       const valid = Number.isFinite(value);
-      const command = `${previousValid ? "L" : "M"}${x(index)},${y(value)}`;
+      const command = valid ? `${previousValid ? "L" : "M"}${x(index)},${y(value, axis)}` : "";
       previousValid = valid;
-      return valid ? command : "";
+      return command;
     }).join(" ");
     const attributes = {d: path, stroke: item.color, class: "series-line"};
     if (item.dashed) attributes["stroke-dasharray"] = "5 4";
@@ -597,10 +673,16 @@ function plot(target, {label, labels, units, series, zero = false, digits = 2, x
     cursor.replaceChildren(current);
     const readings = [];
     for (const item of activeSeries) {
+      if (hiddenSeries.has(item.label)) continue;
       const value = item.values[index];
-      if (!Number.isFinite(value) || hiddenSeries.has(item.label)) continue;
-      cursor.append(svgElement("circle", {cx: column, cy: y(value), r: 3.7, fill: item.color, class: "data-point"}));
-      readings.push(`${item.label} ${number(value, places)} ${units}`);
+      const useRightAxis = item === rightSeries;
+      if (!Number.isFinite(value)) {
+        if (useRightAxis) readings.push(`${item.label} unavailable`);
+        continue;
+      }
+      const axis = useRightAxis ? rightScale : leftScale;
+      cursor.append(svgElement("circle", {cx: column, cy: y(value, axis), r: 3.7, fill: item.color, class: "data-point"}));
+      readings.push(`${item.label} ${number(value, useRightAxis ? 0 : leftScale.places)} ${useRightAxis ? item.units : units}`);
     }
     const selected = element("b", null, timestamp);
     const allHidden = activeSeries.every((item) => hiddenSeries.has(item.label));

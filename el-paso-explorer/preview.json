@@ -125,6 +125,1464 @@
       "cumulative_groundwater_withdrawal_us_gal": 57986168.80425085
     }
   ],
+  "daily_cooling_makeup": [
+    {
+      "date": "2023-01-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-30",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-01-31",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-02-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-30",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-03-31",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-04-30",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-09",
+      "makeup_us_gal": 149033.20567527783
+    },
+    {
+      "date": "2023-05-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-05-23",
+      "makeup_us_gal": 445049.8334806053
+    },
+    {
+      "date": "2023-05-24",
+      "makeup_us_gal": 465749.5730677522
+    },
+    {
+      "date": "2023-05-25",
+      "makeup_us_gal": 355367.72655706666
+    },
+    {
+      "date": "2023-05-26",
+      "makeup_us_gal": 648127.4032269428
+    },
+    {
+      "date": "2023-05-27",
+      "makeup_us_gal": 427507.5860970256
+    },
+    {
+      "date": "2023-05-28",
+      "makeup_us_gal": 263666.15511351125
+    },
+    {
+      "date": "2023-05-29",
+      "makeup_us_gal": 664970.4300515322
+    },
+    {
+      "date": "2023-05-30",
+      "makeup_us_gal": 787044.007521194
+    },
+    {
+      "date": "2023-05-31",
+      "makeup_us_gal": 203968.46307605828
+    },
+    {
+      "date": "2023-06-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-06-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-06-03",
+      "makeup_us_gal": 57673.8958803841
+    },
+    {
+      "date": "2023-06-04",
+      "makeup_us_gal": 14554.681707165773
+    },
+    {
+      "date": "2023-06-05",
+      "makeup_us_gal": 18886.817799466804
+    },
+    {
+      "date": "2023-06-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-06-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-06-08",
+      "makeup_us_gal": 269374.4517060708
+    },
+    {
+      "date": "2023-06-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-06-10",
+      "makeup_us_gal": 485980.6841231017
+    },
+    {
+      "date": "2023-06-11",
+      "makeup_us_gal": 728641.1992757566
+    },
+    {
+      "date": "2023-06-12",
+      "makeup_us_gal": 11235.0826077874
+    },
+    {
+      "date": "2023-06-13",
+      "makeup_us_gal": 259951.92300273053
+    },
+    {
+      "date": "2023-06-14",
+      "makeup_us_gal": 934055.2591329123
+    },
+    {
+      "date": "2023-06-15",
+      "makeup_us_gal": 919031.518548674
+    },
+    {
+      "date": "2023-06-16",
+      "makeup_us_gal": 994865.1672272846
+    },
+    {
+      "date": "2023-06-17",
+      "makeup_us_gal": 826993.4919433177
+    },
+    {
+      "date": "2023-06-18",
+      "makeup_us_gal": 1077233.1071231053
+    },
+    {
+      "date": "2023-06-19",
+      "makeup_us_gal": 970686.7429812971
+    },
+    {
+      "date": "2023-06-20",
+      "makeup_us_gal": 718997.690118836
+    },
+    {
+      "date": "2023-06-21",
+      "makeup_us_gal": 1286084.954169695
+    },
+    {
+      "date": "2023-06-22",
+      "makeup_us_gal": 1115601.761908471
+    },
+    {
+      "date": "2023-06-23",
+      "makeup_us_gal": 1263542.5162590165
+    },
+    {
+      "date": "2023-06-24",
+      "makeup_us_gal": 1418271.628663142
+    },
+    {
+      "date": "2023-06-25",
+      "makeup_us_gal": 1548645.003517831
+    },
+    {
+      "date": "2023-06-26",
+      "makeup_us_gal": 1509461.6025601297
+    },
+    {
+      "date": "2023-06-27",
+      "makeup_us_gal": 1330457.7867291041
+    },
+    {
+      "date": "2023-06-28",
+      "makeup_us_gal": 1292758.1027599121
+    },
+    {
+      "date": "2023-06-29",
+      "makeup_us_gal": 1077711.949639266
+    },
+    {
+      "date": "2023-06-30",
+      "makeup_us_gal": 1068249.6793621702
+    },
+    {
+      "date": "2023-07-01",
+      "makeup_us_gal": 1342192.0273157696
+    },
+    {
+      "date": "2023-07-02",
+      "makeup_us_gal": 672577.0932355897
+    },
+    {
+      "date": "2023-07-03",
+      "makeup_us_gal": 702626.0077986587
+    },
+    {
+      "date": "2023-07-04",
+      "makeup_us_gal": 777237.8279303025
+    },
+    {
+      "date": "2023-07-05",
+      "makeup_us_gal": 1071786.0420133567
+    },
+    {
+      "date": "2023-07-06",
+      "makeup_us_gal": 1049604.6843344753
+    },
+    {
+      "date": "2023-07-07",
+      "makeup_us_gal": 1109348.8055732024
+    },
+    {
+      "date": "2023-07-08",
+      "makeup_us_gal": 1047883.9604137414
+    },
+    {
+      "date": "2023-07-09",
+      "makeup_us_gal": 743565.9187412584
+    },
+    {
+      "date": "2023-07-10",
+      "makeup_us_gal": 984106.0310799867
+    },
+    {
+      "date": "2023-07-11",
+      "makeup_us_gal": 778618.260387816
+    },
+    {
+      "date": "2023-07-12",
+      "makeup_us_gal": 668399.5140708033
+    },
+    {
+      "date": "2023-07-13",
+      "makeup_us_gal": 679906.6939205637
+    },
+    {
+      "date": "2023-07-14",
+      "makeup_us_gal": 758311.088751057
+    },
+    {
+      "date": "2023-07-15",
+      "makeup_us_gal": 784585.4375812011
+    },
+    {
+      "date": "2023-07-16",
+      "makeup_us_gal": 765145.1797135094
+    },
+    {
+      "date": "2023-07-17",
+      "makeup_us_gal": 1097119.9171538055
+    },
+    {
+      "date": "2023-07-18",
+      "makeup_us_gal": 1307842.4393020556
+    },
+    {
+      "date": "2023-07-19",
+      "makeup_us_gal": 1501184.8845242271
+    },
+    {
+      "date": "2023-07-20",
+      "makeup_us_gal": 1361972.8020431988
+    },
+    {
+      "date": "2023-07-21",
+      "makeup_us_gal": 1076060.5153009833
+    },
+    {
+      "date": "2023-07-22",
+      "makeup_us_gal": 607964.8696763071
+    },
+    {
+      "date": "2023-07-23",
+      "makeup_us_gal": 723430.7346939459
+    },
+    {
+      "date": "2023-07-24",
+      "makeup_us_gal": 994325.2723730986
+    },
+    {
+      "date": "2023-07-25",
+      "makeup_us_gal": 1028236.1033730913
+    },
+    {
+      "date": "2023-07-26",
+      "makeup_us_gal": 1226511.0147449346
+    },
+    {
+      "date": "2023-07-27",
+      "makeup_us_gal": 1107771.0528931965
+    },
+    {
+      "date": "2023-07-28",
+      "makeup_us_gal": 1025640.6841744728
+    },
+    {
+      "date": "2023-07-29",
+      "makeup_us_gal": 890780.8313963747
+    },
+    {
+      "date": "2023-07-30",
+      "makeup_us_gal": 719394.8889723928
+    },
+    {
+      "date": "2023-07-31",
+      "makeup_us_gal": 665311.6891642625
+    },
+    {
+      "date": "2023-08-01",
+      "makeup_us_gal": 715497.0162778534
+    },
+    {
+      "date": "2023-08-02",
+      "makeup_us_gal": 667759.713231241
+    },
+    {
+      "date": "2023-08-03",
+      "makeup_us_gal": 542332.322060558
+    },
+    {
+      "date": "2023-08-04",
+      "makeup_us_gal": 1047438.4095220999
+    },
+    {
+      "date": "2023-08-05",
+      "makeup_us_gal": 1076532.9461934133
+    },
+    {
+      "date": "2023-08-06",
+      "makeup_us_gal": 1447034.0861039448
+    },
+    {
+      "date": "2023-08-07",
+      "makeup_us_gal": 1008547.2403047531
+    },
+    {
+      "date": "2023-08-08",
+      "makeup_us_gal": 575078.7576060899
+    },
+    {
+      "date": "2023-08-09",
+      "makeup_us_gal": 624173.2867866247
+    },
+    {
+      "date": "2023-08-10",
+      "makeup_us_gal": 701737.6216554816
+    },
+    {
+      "date": "2023-08-11",
+      "makeup_us_gal": 524722.3549911691
+    },
+    {
+      "date": "2023-08-12",
+      "makeup_us_gal": 472683.9994589513
+    },
+    {
+      "date": "2023-08-13",
+      "makeup_us_gal": 427872.2171054081
+    },
+    {
+      "date": "2023-08-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-08-15",
+      "makeup_us_gal": 295314.6105816882
+    },
+    {
+      "date": "2023-08-16",
+      "makeup_us_gal": 556528.2877735471
+    },
+    {
+      "date": "2023-08-17",
+      "makeup_us_gal": 786740.110226171
+    },
+    {
+      "date": "2023-08-18",
+      "makeup_us_gal": 859850.9932270687
+    },
+    {
+      "date": "2023-08-19",
+      "makeup_us_gal": 723010.9947513811
+    },
+    {
+      "date": "2023-08-20",
+      "makeup_us_gal": 671669.2391234491
+    },
+    {
+      "date": "2023-08-21",
+      "makeup_us_gal": 553622.51351051
+    },
+    {
+      "date": "2023-08-22",
+      "makeup_us_gal": 318878.8072039472
+    },
+    {
+      "date": "2023-08-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-08-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-08-25",
+      "makeup_us_gal": 216754.59819314966
+    },
+    {
+      "date": "2023-08-26",
+      "makeup_us_gal": 560545.5445916518
+    },
+    {
+      "date": "2023-08-27",
+      "makeup_us_gal": 474246.5875943716
+    },
+    {
+      "date": "2023-08-28",
+      "makeup_us_gal": 251932.18567337102
+    },
+    {
+      "date": "2023-08-29",
+      "makeup_us_gal": 54374.25239618128
+    },
+    {
+      "date": "2023-08-30",
+      "makeup_us_gal": 230245.0455082958
+    },
+    {
+      "date": "2023-08-31",
+      "makeup_us_gal": 479911.02538046177
+    },
+    {
+      "date": "2023-09-01",
+      "makeup_us_gal": 514910.8068738816
+    },
+    {
+      "date": "2023-09-02",
+      "makeup_us_gal": 657507.8951117973
+    },
+    {
+      "date": "2023-09-03",
+      "makeup_us_gal": 686761.9760134713
+    },
+    {
+      "date": "2023-09-04",
+      "makeup_us_gal": 664801.1871179848
+    },
+    {
+      "date": "2023-09-05",
+      "makeup_us_gal": 747143.1498612004
+    },
+    {
+      "date": "2023-09-06",
+      "makeup_us_gal": 1055522.205899509
+    },
+    {
+      "date": "2023-09-07",
+      "makeup_us_gal": 841253.8792070762
+    },
+    {
+      "date": "2023-09-08",
+      "makeup_us_gal": 984898.7809722014
+    },
+    {
+      "date": "2023-09-09",
+      "makeup_us_gal": 859334.5638710578
+    },
+    {
+      "date": "2023-09-10",
+      "makeup_us_gal": 751436.6801230651
+    },
+    {
+      "date": "2023-09-11",
+      "makeup_us_gal": 766128.5384014931
+    },
+    {
+      "date": "2023-09-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-15",
+      "makeup_us_gal": 137993.74008646593
+    },
+    {
+      "date": "2023-09-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-18",
+      "makeup_us_gal": 37371.27378344121
+    },
+    {
+      "date": "2023-09-19",
+      "makeup_us_gal": 391257.07154707576
+    },
+    {
+      "date": "2023-09-20",
+      "makeup_us_gal": 552343.1771339071
+    },
+    {
+      "date": "2023-09-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-09-22",
+      "makeup_us_gal": 364274.461650413
+    },
+    {
+      "date": "2023-09-23",
+      "makeup_us_gal": 576669.7488706713
+    },
+    {
+      "date": "2023-09-24",
+      "makeup_us_gal": 262786.1408301144
+    },
+    {
+      "date": "2023-09-25",
+      "makeup_us_gal": 277666.64934594085
+    },
+    {
+      "date": "2023-09-26",
+      "makeup_us_gal": 73398.44679562523
+    },
+    {
+      "date": "2023-09-27",
+      "makeup_us_gal": 165658.5468116851
+    },
+    {
+      "date": "2023-09-28",
+      "makeup_us_gal": 442629.3536968089
+    },
+    {
+      "date": "2023-09-29",
+      "makeup_us_gal": 481826.32299473713
+    },
+    {
+      "date": "2023-09-30",
+      "makeup_us_gal": 443.0839684123015
+    },
+    {
+      "date": "2023-10-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-30",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-10-31",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-11-30",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-01",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-02",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-03",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-04",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-05",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-06",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-07",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-08",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-09",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-10",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-11",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-12",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-13",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-14",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-15",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-16",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-17",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-18",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-19",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-20",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-21",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-22",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-23",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-24",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-25",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-26",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-27",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-28",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-29",
+      "makeup_us_gal": 0.0
+    },
+    {
+      "date": "2023-12-30",
+      "makeup_us_gal": 0.0
+    }
+  ],
   "groundwater": {
     "nodes": [
       {
@@ -240,6 +1698,6 @@
     "Water totals cover operational cooling. Commissioning fill, domestic use, irrigation, and other campus needs are outside these totals.",
     "The default groundwater share comes from the utility's 2023 system mix. Changing it preserves the Hueco and Mesilla split within groundwater. Campus-specific or marginal utility dispatch is unknown.",
     "Cooling demand and aquifer response depend on assumed plant ratings and aquifer properties. Hours with unmet cooling flag operating conditions that exceed the modeled plant's capacity.",
-    "Monthly series use UTC. Peak daily cooling makeup uses complete El Paso local days. The daily service limit and utility campus estimate are separate comparison values."
+    "Monthly series use UTC. Daily cooling makeup is shown for complete El Paso local days. The daily service limit and utility campus estimate are separate comparison values."
   ]
 }

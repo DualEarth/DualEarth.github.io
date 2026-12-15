@@ -1,3 +1,4 @@
+// Copyright © 2026 Jonathan Frame and project contributors
 "use strict";
 
 // GitHub Pages has no application server. This bridge preserves the local

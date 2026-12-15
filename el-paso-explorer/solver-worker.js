@@ -1,3 +1,4 @@
+// Copyright © 2026 Jonathan Frame and project contributors
 "use strict";
 
 // Pyodide 0.29.5 is the maintained CPython 3.13 line. Its release lock pins
