@@ -63,7 +63,7 @@
         </div>
       </div>
       <p id="description" aria-live="polite"></p>
-      <p id="limited" hidden>Only the semi-synthetic experiment includes varying storm shapes. The fully synthetic storms share a circular footprint.</p>
+      <p id="limited" hidden>This predictor uses the variety of storm shapes in the semi-synthetic experiment. The fully synthetic storms share a circular footprint.</p>
     </section>
     <div id="plots" aria-label="Experiment results"></div>
     <noscript>Enable JavaScript to compare the response curves.</noscript>
@@ -72,8 +72,8 @@
       <div><h2 id="reading">Methods &amp; interpretation</h2>
         <p>Each pair combines one storm and one basin. Both experiments use the same 202 test dates in 2025.</p></div>
       <div class="explain">
-        <article><h3>Fully synthetic</h3><p>We placed smooth, circular rain fields over 500 generated valleys. Each storm matches a radar storm’s effective area, peak rate and duration of intense rain at its center. Basin areas span 3 to 15 km².</p></article>
-        <article><h3>Semi-synthetic</h3><p>We moved measured radar rainfall fields onto 2,500 NextGen headwater catchments with mapped terrain. These storms represent possible conditions at each site. One pair had constant reference flow at some rates, leaving 504,999 eligible pairs.</p></article>
+        <article><h3>Fully synthetic</h3><p>We placed smooth, circular rain fields over 500 generated valleys. Each storm matches a radar storm’s effective area, peak rate and effective duration at its center. Basin areas in both experiments span 3 to 15 km².</p></article>
+        <article><h3>Semi-synthetic</h3><p>We moved radar rainfall estimates onto 2,500 NextGen headwater catchments with mapped terrain. These storms represent possible conditions at each site. One pair had constant reference flow at one or more rates, leaving 504,999 eligible pairs.</p></article>
         <article><h3>The reference hydrograph</h3><p>A hydrograph tracks streamflow at the basin outlet through time. Each curve compares simulations driven by averaged rainfall with the same model driven by the original grid and two-minute rates at the same intensity.</p></article>
         <article><h3>Spatial averaging</h3><p>A shows median Nash–Sutcliffe efficiency (NSE). An NSE of 1 means exact agreement. At 0, the squared error equals that of using the reference mean flow throughout. B shows the share of pairs at or above 0.90. Both use the original rain rate and the median over nine grid placements for each pair.</p></article>
         <article><h3>Time and intensity</h3><p>C shows median NSE as the time interval grows, keeping the original grid. Choosing all rates pools the three groups for each rate. In D, loss equals 1 minus NSE. A value of 2 means hourly averaging produced twice the loss at the higher rain rate. We take the median of the log ratios and convert back to a ratio.</p></article>
@@ -82,7 +82,7 @@
       <details>
         <summary>Reference conditions, data and uncertainty</summary>
         <p>Spatial groups use a block width of four native pixels, roughly 4 km, at two-minute intervals. Temporal groups use a 60-minute interval at native pixel spacing. Both use the original intensity. The basin length is the square root of basin area. Storm length is the square root of the effective rain area, which gives more weight to places with heavier rainfall.</p>
-        <p>Response time is the time for simulated outlet flow to reach 99% of inflow under steady, uniform rain at 50 mm/h on an impervious basin. Each higher intensity multiplies the entire rain field by the indicated factor. Storm geometry stays fixed.</p>
+        <p>Response time is the time for simulated outlet flow to reach 99% of inflow under steady, uniform rain at 50 mm/h on an impervious basin. Each higher intensity multiplies the entire rain field by the indicated factor. Storm geometry stays fixed. These multipliers explore sensitivity to intensity. The original radar estimates carry uncertainty.</p>
         <p>The shaded bands in A, B and D show pointwise intervals from 2,000 resamples. We drew storm dates and terrain tiles independently with replacement and retained all pairs for each combination. Nearby dates may share a weather system. These results describe model sensitivity to rainfall averaging.</p>
         <p>Inputs include NOAA Multi-Radar Multi-Sensor rainfall estimates, the NextGen hydrofabric and USGS 3D Elevation Program terrain. Save figure downloads a scalable graphic of all four panels for the selected experiment and predictor.</p>
       </details>

@@ -12,7 +12,7 @@ const experiments = {
   calendar: ["Semi-synthetic", "2,500 mapped basins"]
 };
 const descriptions = {
-  U: "UΔ measures the fraction of the sum of squared hourly rain depths lost to spatial averaging. Higher values mean that more rain structure disappears.",
+  U: "UΔ measures how much spatial averaging reduces the area-weighted sum of squared hourly rain depths. A value of 0.2 means a 20% reduction.",
   r: "Divide grid width by the square root of effective storm area. At a fixed grid width, larger ratios indicate smaller storms.",
   b: "Divide grid width by the square root of basin area. At a fixed grid width, larger ratios indicate smaller basins.",
   X: "X combines the rain structure lost to averaging with peak intensity, storm area relative to basin area and basin response time. It increases with more intense rain and a faster basin response.",
@@ -167,7 +167,7 @@ function readPoint(svg) {
     `<path d="M${pos} ${top}V${bottom}" stroke="#667783" stroke-dasharray="2 3"/>` +
     lines.map(l => symbol(l, pos, y(l.values[i]))).join("");
   svg.nextElementSibling.innerHTML = `<b>${at}</b>` + lines.map((l, j) =>
-    `<span>${swatch(l, 15)}${l.label} <strong>${values[j]}</strong></span>`).join("");
+    `<span>${swatch(l, 28)}${l.label} <strong>${values[j]}</strong></span>`).join("");
   svg.setAttribute("aria-valuenow", a.x[i]);
   svg.setAttribute("aria-valuetext", at + ", " + a.yLabel + ", " +
     lines.map((l, j) => l.label + " " + values[j]).join(", "));
@@ -229,7 +229,7 @@ function card(kind, compare, limited) {
   const group = runoffResults[kind][predictor.value];
   const [name, basins] = experiments[kind];
   const cuts = group.cutoffs.map(n => n.toPrecision(4));
-  const action = compare ? "Enlarge" : "Compare";
+  const action = compare ? "View alone" : "Compare";
   const toggle = `<button type="button" class="text-button" data-open="${compare ? kind : "both"}"
     aria-label="${action} ${name.toLowerCase()} results">${action}</button>`;
   return `<article class="card" aria-labelledby="${kind}">
@@ -241,7 +241,7 @@ function card(kind, compare, limited) {
       </div>
     </div>
     <div class="legend">${curves(kind, "A").map((l, i) =>
-      `<span>${swatch(l)} <strong>${l.label}</strong> ${count(group.counts[i])} pairs</span>`).join("")}</div>
+      `<span>${swatch(l)} <strong>${l.label}</strong> <small>${count(group.counts[i])} pairs</small></span>`).join("")}</div>
     <p class="cutoffs">Group boundaries of ${cuts[0]} and ${cuts[1]} at ${reference()} and 1× intensity</p>
     <div class="panels">${panels.map(id => chart(kind, id)).join("")}</div>
   </article>`;
