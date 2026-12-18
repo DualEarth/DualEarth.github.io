@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rainfall and Runoff Explorer | DualEarth</title>
-  <meta name="description" content="Explore how rainfall resolution, storm size, basin size and intensity affect simulated streamflow across 202 storm dates.">
+  <meta name="description" content="Compare simulated streamflow across 202 storm dates and explore how rainfall structure and basin size relate across 671 CAMELS catchments.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="camels.css">
   <script src="results.js" defer></script>
+  <script src="camels-data.js" defer></script>
+  <script src="camels.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#controls">Skip to the explorer</a>
+  <a class="skip-link" href="#views">Skip to the explorer</a>
   <header class="masthead">
     <nav class="wrap" aria-label="Site navigation">
       <a class="home" href="../index.html"><img src="../fig/logo/logo_trans.png" width="36" height="36" alt="">DualEarth home</a>
       <a href="../projects.html#FLOOD">Current projects</a>
-      <a href="#methods">Methods &amp; interpretation</a>
+      <a id="methods-link" href="#methods">Methods &amp; interpretation</a>
     </nav>
   </header>
   <main class="wrap">
@@ -24,11 +27,12 @@
       <h1 id="title">Rainfall and runoff<br><span>explorer</span></h1>
       <p>Explore how much of a basin’s streamflow pattern a model can reproduce when rainfall measurements lose detail in space or time.</p>
     </section>
-    <div class="views" role="group" aria-label="Experiment view">
+    <div class="views" id="views" role="group" aria-label="Explorer view">
       <button type="button" data-view="both" aria-pressed="true">Compare</button>
       <button type="button" data-view="blobs" aria-pressed="false">Fully synthetic</button>
       <button type="button" data-view="calendar" aria-pressed="false">Semi-synthetic</button>
-      <span>202 test dates &middot; Research simulations</span>
+      <button type="button" data-view="camels" id="camels" aria-pressed="false" aria-controls="basins">CAMELS scatterplots</button>
+      <span id="view-context">202 test dates &middot; Research simulations</span>
     </div>
     <section id="controls" aria-label="Plot settings">
       <div class="fields">
@@ -67,7 +71,68 @@
     </section>
     <div id="plots" aria-label="Experiment results"></div>
     <noscript>Enable JavaScript to compare the response curves.</noscript>
-    <p class="note">Select a point on a curve or use the arrow keys to compare values. Shading shows 95% resampling intervals. Dashed gray lines mark an efficiency of 0.90 in A and equal loss in D.</p>
+    <p class="note" id="curve-note">Select a point on a curve or use the arrow keys to compare values. Shading shows 95% resampling intervals. Dashed gray lines mark an efficiency of 0.90 in A and equal loss in D.</p>
+    <section id="basins" aria-labelledby="basin-heading" hidden>
+      <div class="card basin-controls">
+        <h2 id="basin-heading">Four measures across 671 CAMELS basins</h2>
+        <p>Choose a gauge or select a point to highlight one basin across the plots. Hover over a point to preview its values.</p>
+        <div class="basin-fields">
+          <label>Find a basin
+            <input id="basin-search" type="search" placeholder="Gauge ID or name" autocomplete="off" aria-controls="basin-select">
+          </label>
+          <label>Highlight a basin
+            <select id="basin-select"></select>
+          </label>
+          <button type="button" id="clear-basin">Clear selection</button>
+        </div>
+        <div id="basin-summary" aria-live="polite" aria-atomic="true">
+          <div class="basin-identity"><strong id="basin-name"></strong><span id="basin-context"></span></div>
+          <dl>
+            <div><dt>Δ/L<sub>s</sub></dt><dd></dd></div>
+            <div><dt>Δ/L<sub>b</sub></dt><dd></dd></div>
+            <div><dt>U<sub>Δ</sub></dt><dd></dd></div>
+            <div><dt>X</dt><dd></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="basin-key">
+        <span><i class="low" aria-hidden="true"></i>40 basins with consistently low prediction skill</span>
+        <span><i class="near" aria-hidden="true"></i>82 other basins inside the outlines</span>
+        <span><i class="outside" aria-hidden="true"></i>549 basins outside the outlines</span>
+      </div>
+      <p class="scatter-guide">Each point represents one basin. Both axes use logarithmic scales. Spearman’s ρ measures how closely the two rankings agree. <a href="../papers/rainfall_resolution_basin_size.pdf#page=17" target="_blank" rel="noopener">View the outlines in Figure 5 (PDF)</a></p>
+      <div class="card scatter-card">
+        <div class="card-head"><h3>Rainfall smoothing and relative scale</h3><p>447 basins · 37 with low skill</p></div>
+        <div class="scatter-row" id="rain-pairs"></div>
+      </div>
+      <div class="card scatter-card">
+        <div class="card-head"><h3>The composite index and its inputs</h3><p>248 basins · 17 with low skill</p></div>
+        <p class="purple-key">Violet shading marks X &lt; 0.0005, the lowest class in Figure 5D.</p>
+        <div class="scatter-row" id="x-pairs"></div>
+      </div>
+      <div class="card scatter-card">
+        <div class="card-head"><h3>Basin scale and data coverage</h3><p>All 671 basins</p></div>
+        <div id="basin-strip"></div>
+        <p class="scatter-guide">Each row groups basins by the measures available. Vertical offsets separate overlapping points.</p>
+      </div>
+      <div id="basin-tip" aria-hidden="true" hidden></div>
+      <section class="methods" id="camels-methods" aria-labelledby="camels-reading">
+        <h2 id="camels-reading">Methods &amp; interpretation</h2>
+        <p>We used a 4 km grid and one radar scene per day in 2025. The plots cover the full range of CAMELS-US catchment areas.
+          You can <a href="../papers/rainfall_resolution_basin_size.pdf" target="_blank" rel="noopener" aria-label="read more about the CAMELS analysis in the preprint (PDF, opens in a new tab)">read more</a> in the preprint (PDF).</p>
+        <div class="explain">
+          <article><h3>Storm and basin size</h3><p>We divide the grid width Δ by the square root of effective storm area (L<sub>s</sub>) or basin area (L<sub>b</sub>). Larger ratios indicate smaller storms or smaller basins. All 671 basins have an area estimate.</p></article>
+          <article><h3>Rainfall structure</h3><p>U<sub>Δ</sub> is the fraction of the area-weighted sum of squared hourly depths lost to averaging. We matched radar storms at their observed locations to 447 basins. Each rainfall measure shows the basin median over its matched dates.</p></article>
+          <article><h3>Composite index</h3><p>X combines U<sub>Δ</sub>, peak intensity, storm area relative to basin area and basin response time. The 248 basins with both a storm match and an accepted response time have an X estimate. Rings mark the selected basin wherever both measures are available.</p></article>
+        </div>
+        <details>
+          <summary>Prediction skill, outlines and rank correlations</summary>
+          <p>The 40 diamonds identify basins with scores from at least four model families. Their median percentile was at most 0.25, at least two-thirds of families ranked them in the bottom quartile, and every family ranked them below the top quartile.</p>
+          <p>Figure 5 links these basin centers within 350 km and extends the boundary of each group by 100 km. Squares identify other basins inside those outlines. The violet band identifies a range of X values independently of prediction skill.</p>
+          <p>Each correlation uses all basins with both measures in that panel. Values near +1 indicate similar rankings, values near −1 indicate opposite rankings, and values near zero indicate little agreement in rank. The coefficients compare the two axes. The colors identify geographic and skill groups.</p>
+        </details>
+      </section>
+    </section>
     <section class="methods" id="methods" aria-labelledby="reading">
       <div><h2 id="reading">Methods &amp; interpretation</h2>
         <p>Each pair combines one storm and one basin. Both experiments use the same 202 test dates in 2025.</p>

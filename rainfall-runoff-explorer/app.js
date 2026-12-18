@@ -34,7 +34,7 @@ const temporal = () => ["t", "adjust_peak"].includes(predictor.value);
 const reference = () => temporal() ? "60 minutes on the original grid" : "4 pixels at 2 minutes";
 const defaults = { A: 12, B: 12, C: 7, D: 5 };
 let selected = { ...defaults };
-let view = "both";
+let view = ["#camels", "#camels-methods"].includes(location.hash) ? "camels" : "both";
 
 // Identical scales across experiments and predictors for each panel and rate.
 function axes(id) {
@@ -248,16 +248,28 @@ function card(kind, compare, limited) {
 }
 
 function render() {
+  const scatter = view === "camels";
   const limited = !(predictor.value in runoffResults.blobs);
-  const active = limited ? "calendar" : view;
+  const active = limited && !scatter ? "calendar" : view;
   const compare = active === "both";
   for (const tab of tabs) {
-    tab.disabled = limited && tab.dataset.view !== "calendar";
+    tab.disabled = limited && ["both", "blobs"].includes(tab.dataset.view);
     tab.setAttribute("aria-pressed", tab.dataset.view === active);
+  }
+  observer.disconnect();
+  for (const id of ["controls", "plots", "curve-note", "methods"]) {
+    document.getElementById(id).hidden = scatter;
+  }
+  document.getElementById("basins").hidden = !scatter;
+  document.getElementById("methods-link").href = scatter ? "#camels-methods" : "#methods";
+  document.getElementById("view-context").textContent = scatter
+    ? "4 km grid · 2025 radar sample" : "202 test dates · Research simulations";
+  if (scatter) {
+    showCamels();
+    return;
   }
   document.getElementById("description").textContent = descriptions[predictor.value];
   document.getElementById("limited").hidden = !limited;
-  observer.disconnect();
   plots.classList.toggle("compare", compare);
   const kinds = compare ? Object.keys(experiments) : [active];
   plots.innerHTML = kinds.map(kind => card(kind, compare, limited)).join("");
